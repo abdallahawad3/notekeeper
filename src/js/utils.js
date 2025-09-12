@@ -1,0 +1,60 @@
+'use strict';
+
+
+/**
+ * Adds an event listener to the specified element.
+ *
+ * @param {Array<HTMLElement>} $elements - The DOM element to attach the event to.
+ * @param {string} event - The name of the event to listen for (e.g., 'click', 'input').
+ * @param {Function} callback - The function to execute when the event is triggered.
+ */
+
+const addEventOnElement = function ($elements, event, callback) {
+
+  $elements.forEach((ele) => ele.addEventListener(event,
+    callback
+  ))
+}
+
+
+const getGreetingMessage = (currentHour) => {
+  const greet =
+    currentHour < 5 ? "Night" :
+      currentHour < 12 ? "Morning" :
+        currentHour < 15 ? "Noon" :
+          currentHour < 17 ? "Afternoon" :
+            currentHour < 20 ? "Evening" : "Night"
+
+  return `Good ${greet}`
+}
+
+
+let lastActiveNotebook;
+const activeNotebook = function () {
+  lastActiveNotebook?.classList.remove("active");
+  this.classList.add("active")
+  lastActiveNotebook = this
+
+}
+
+const makeElemEditable = function (ele) {
+  ele.setAttribute("contenteditable", true);
+  ele.focus()
+}
+const generateID = function () {
+  return new Date().getTime().toString()
+}
+
+const finNotebook = function (db, notebookID) {
+  return db.find((ele) => ele.id == notebookID)
+}
+
+const deleteNotebook = function (db, notebookID) {
+  return db.filter((ele) => ele.id != notebookID)
+}
+
+export {
+  addEventOnElement, getGreetingMessage, activeNotebook, makeElemEditable, generateID, finNotebook, deleteNotebook
+}
+
+
