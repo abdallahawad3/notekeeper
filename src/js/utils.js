@@ -45,16 +45,32 @@ const generateID = function () {
   return new Date().getTime().toString()
 }
 
-const finNotebook = function (db, notebookID) {
+const findNotebook = function (db, notebookID) {
   return db.find((ele) => ele.id == notebookID)
 }
 
 const deleteNotebook = function (db, notebookID) {
   return db.filter((ele) => ele.id != notebookID)
 }
+const getRelativeTime = function (time) {
+  const currentTime = new Date().getTime()
+  const minute = Math.floor((currentTime - time) / 1000 / 60)
+  const hour = Math.floor(minute / 60);
+  const day = Math.floor(hour / 24);
 
+
+  return minute < 1 ? "Just now" : minute < 60 ? `${minute} min ago` : hour < 24 ? `${hour} hour ago` : `${day} day ago`
+}
 export {
-  addEventOnElement, getGreetingMessage, activeNotebook, makeElemEditable, generateID, finNotebook, deleteNotebook
+  addEventOnElement,
+  getGreetingMessage,
+  activeNotebook,
+  makeElemEditable,
+  generateID,
+  findNotebook,
+  deleteNotebook,
+  getRelativeTime
+
 }
 
 

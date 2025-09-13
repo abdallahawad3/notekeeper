@@ -91,5 +91,24 @@ const noteCreateBtns = document.querySelectorAll("[data-note-create-btn]")
 addEventOnElement(noteCreateBtns, "click", function () {
   const modal = NoteModal();
   modal.open()
-  modal.addNewNote()
+  modal.onSubmit(function (noteObject) {
+    const activeNotebookID = document.querySelector("[data-notebook].active").dataset.notebook
+    const noteData = db.post.note(activeNotebookID, noteObject);
+    client.note.create(noteData)
+    modal.close();
+  })
 })
+
+
+const renderExistNotes = function () {
+  const activeNotebookId = document.querySelector("[data-notebook].active")?.dataset.notebook;
+  if (activeNotebookId) {
+    const noteList = db.get.note(activeNotebookId);
+    client.note.read(noteList)
+  }
+}
+
+
+
+
+renderExistNotes()

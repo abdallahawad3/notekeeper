@@ -1,10 +1,28 @@
 'use strict';
 
+import { Card } from "./components/Card.js";
 import { NavItem } from "./components/NavItem.js";
 import { activeNotebook } from "./utils.js";
 
 const sidebarList = document.querySelector('[data-sidebar-list]')
 const notePanel = document.querySelector("[data-note-panel-title]")
+const dataNotePanel = document.querySelector("[data-note-panel]")
+const noteCreateBtns = document.querySelectorAll("[data-note-create-btn]")
+const emptyNotes = `
+       <div class="empty-notes" data-empty-notes>
+        <span class="material-symbols-rounded" aria-hidden="true"
+          >note_stack</span
+        >
+        <p class="text-headline-small">No notes</p>
+      </div>
+`
+
+
+const disableNoteCreateBtn = function (isThereAnyNote) {
+  noteCreateBtns.forEach((ele) => {
+    ele.toggleAttribute("disabled", !isThereAnyNote);
+  });
+};
 export const client = {
   notebook: {
     create(notebookData) {
@@ -12,6 +30,8 @@ export const client = {
       sidebarList.appendChild(navItem)
       activeNotebook.call(navItem)
       notePanel.textContent = notebookData.name
+      notebookData.innerHTML = emptyNotes
+      disableNoteCreateBtn(true)
     }
     ,
     /**
@@ -19,6 +39,7 @@ export const client = {
      * @param {Array<Object>} Notebook List - the list of notebook to render.
      */
     read(notebookList) {
+      disableNoteCreateBtn(notebookList.length)
       notebookList.forEach((ele, idx) => {
         const navItem = NavItem(ele.id, ele.name);
         if (idx === 0) {
@@ -40,8 +61,28 @@ export const client = {
         activeItem.click()
       } else {
         notePanel.innerHTML = ""
+        dataNotePanel.innerHTML = ""
+        disableNoteCreateBtn(false)
       }
       deletedNotebook.remove()
+    }
+  },
+  note: {
+    create(noteObj) {
+      const card = Card(noteObj)
+      dataNotePanel.appendChild(card)
+    },
+
+    read(noteList) {
+      if (noteList.length > 0) {
+        dataNotePanel.innerHTML = ""
+        noteList.forEach((ele) => {
+          const card = Card(ele)
+          dataNotePanel.appendChild(card)
+        })
+      } else {
+        dataNotePanel.innerHTML = emptyNotes;
+      }
     }
   }
 }

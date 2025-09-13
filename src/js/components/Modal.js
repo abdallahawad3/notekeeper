@@ -66,7 +66,19 @@ export const DeleteConfirmModal = function (title) {
 }
 
 
-export const NoteModal = function () {
+
+/**
+ * 
+ * @param {string} [title="Untitled"]  the default title for note.
+ * @param {string} [body="Add your note.."]  the default text for note.
+ * @param {string} [time=""]  The time associated with the note
+ * 
+ * @returns The functions to handle open , close and handel submissions for modal.
+ */
+export const NoteModal = function (title = "Untitled", body = "Add your note..", time = "") {
+
+
+
   const modal = document.createElement("div");
   modal.classList.add("modal")
   modal.innerHTML = `
@@ -79,7 +91,7 @@ export const NoteModal = function () {
           type="text"
           name="Note Title"
           class="modal-title text-title-medium"
-          placeholder="Untitled"
+          placeholder="${title}"
           data-note-field
         />
 
@@ -87,22 +99,26 @@ export const NoteModal = function () {
           name="Note Body"
           placeholder="Take a note..."
           class="modal-text text-body-large custom-scrollbar"
-          data-note-text
-        ></textarea>
+          data-note-field
+        >${body}</textarea>
 
         <div class="modal-footer">
-          <span class="time text-label-large">20 min ago</span>
-          <button class="btn text fill" data-submit-btn>
+          <span class="time text-label-large">${time}</span>
+          <button class="btn text" data-submit-btn>
             <span class="text-label-large">Save</span>
             <div class="state-layer"></div>
           </button>
         </div>
   `
+
   const closeModalBtn = modal.querySelector("[data-close-modal]")
+  const [inputTitle, bodyText] = modal.querySelectorAll("[data-note-field]")
+  const submitBtn = modal.querySelector("[data-submit-btn]")
 
   const open = function () {
     document.body.appendChild(modal)
     document.body.appendChild(overlay)
+    inputTitle.focus();
   }
 
   const close = function () {
@@ -112,18 +128,26 @@ export const NoteModal = function () {
 
   closeModalBtn.addEventListener("click", close)
 
-  const addNewNote = function (notebookId, title, text) {
-    const saveBtn = modal.querySelector("[data-submit-btn]")
-    const titleModal = modal.querySelector("[ data-note-field]");
-    const textModal = modal.querySelector("[ data-note-text]");
 
-    saveBtn.addEventListener("click", function () {
-      if (titleModal && textModal) {
-        console.log(titleModal.value)
-        console.log(textModal.value)
-        close()
+  submitBtn.disabled = true;
+
+  const enableSubmit = function () {
+    submitBtn.disabled = !inputTitle.value || !bodyText.value
+  }
+
+  inputTitle.addEventListener("keyup", enableSubmit)
+  bodyText.addEventListener("keyup", enableSubmit)
+
+  const onSubmit = function (callback) {
+
+    submitBtn.addEventListener("click", function () {
+      const noteData = {
+        title: inputTitle.value,
+        text: bodyText.value,
+
       }
+      callback(noteData)
     })
   }
-  return { open, close, addNewNote }
+  return { open, close, onSubmit }
 }

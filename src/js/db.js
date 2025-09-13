@@ -1,6 +1,6 @@
 'use strict';
 
-import { deleteNotebook, finNotebook, generateID } from "./utils.js";
+import { deleteNotebook, findNotebook, generateID } from "./utils.js";
 
 let noteKeeperDB = {};
 
@@ -37,6 +37,30 @@ export const db = {
       noteKeeperDB.notebooks.push(notebookData)
       writeDB()
       return notebookData;
+    },
+
+    /**
+     * Add note to specific notebook in DB
+     * 
+    * @function
+     * @param {string} id - The Id of the notebook to add the note to.
+     * @param {Object} noteObj - The object to add
+     * @returns {Object} The newly created note object
+     */
+    note(id, noteObj) {
+      readDB();
+      const notebook = findNotebook(noteKeeperDB.notebooks, id)
+      const noteData = {
+        noteId: generateID(),
+        id,
+        ...noteObj,
+        postedOn: new Date().getTime()
+      }
+
+      notebook.notes.unshift(noteData)
+      writeDB()
+
+      return noteData
     }
   },
 
@@ -50,6 +74,12 @@ export const db = {
     notebook() {
       readDB()
       return noteKeeperDB.notebooks;
+    },
+    note(id) {
+      readDB();
+      const notebook = findNotebook(noteKeeperDB.notebooks, id);
+      writeDB()
+      return notebook.notes
     }
   },
 
@@ -66,7 +96,7 @@ export const db = {
     notebook(notebookID, name) {
 
       readDB();
-      const notebook = finNotebook(noteKeeperDB.notebooks, notebookID)
+      const notebook = findNotebook(noteKeeperDB.notebooks, notebookID)
       notebook.name = name;
       writeDB();
       return notebook
