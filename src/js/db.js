@@ -1,6 +1,6 @@
 'use strict';
 
-import { deleteNotebook, findNotebook, generateID } from "./utils.js";
+import { deleteNotebook, findNote, findNotebook, generateID } from "./utils.js";
 
 let noteKeeperDB = {};
 
@@ -42,11 +42,10 @@ export const db = {
     /**
      * Add note to specific notebook in DB
      * 
-    * @function
+      * @function
      * @param {string} id - The Id of the notebook to add the note to.
      * @param {Object} noteObj - The object to add
-     * @returns {Object} The newly created note object
-     */
+     * @returns {Object} The newly created note object*/
     note(id, noteObj) {
       readDB();
       const notebook = findNotebook(noteKeeperDB.notebooks, id)
@@ -68,8 +67,7 @@ export const db = {
    * 
    * Retrieves all data from localstorage
    * @function
-   * @returns {Array<Object>} An array of notebooks object
-  */
+   * @returns {Array<Object>} An array of notebooks object */
   get: {
     notebook() {
       readDB()
@@ -86,20 +84,23 @@ export const db = {
 
   /**
    *  Update The name of notebook in DB
-   * 
    * @function
    * @param {string}  notebookId - The id of notebook to update.
    * @param {name} name - The name for notebook.
-   * @returns {Object} The updated notebook object.
-   */
+   * @returns {Object} The updated notebook object.*/
   update: {
     notebook(notebookID, name) {
-
       readDB();
       const notebook = findNotebook(noteKeeperDB.notebooks, notebookID)
       notebook.name = name;
       writeDB();
       return notebook
+    },
+
+    note(id, data) {
+      readDB();
+      const oldNote = findNote(noteKeeperDB, id);
+      writeDB()
     }
 
   },

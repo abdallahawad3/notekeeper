@@ -1,6 +1,8 @@
 'use strict';
 
+import { db } from "../db.js";
 import { getRelativeTime } from "../utils.js";
+import { NoteModal } from "./Modal.js";
 import { Tooltip } from "./Tooltip.js";
 
 export const Card = function (noteObj) {
@@ -28,6 +30,13 @@ export const Card = function (noteObj) {
           <div class="state-layer"></div>
       `
 
+  card.addEventListener("click", function () {
+    const modal = NoteModal(noteObj.title, noteObj.text, getRelativeTime(noteObj.postedOn))
+    modal.open()
+    modal.onSubmit((data) => {
+      const updateData = db.update.note(noteObj.noteId, data)
+    })
+  })
   Tooltip(card.querySelector("[data-tooltip]"))
 
   return card;

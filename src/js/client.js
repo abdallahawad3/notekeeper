@@ -30,7 +30,7 @@ export const client = {
       sidebarList.appendChild(navItem)
       activeNotebook.call(navItem)
       notePanel.textContent = notebookData.name
-      notebookData.innerHTML = emptyNotes
+      dataNotePanel.innerHTML = emptyNotes
       disableNoteCreateBtn(true)
     }
     ,

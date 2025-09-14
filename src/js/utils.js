@@ -49,6 +49,18 @@ const findNotebook = function (db, notebookID) {
   return db.find((ele) => ele.id == notebookID)
 }
 
+const findNote = function (db, id) {
+  let note;
+  for (const notebook of db.notebooks) {
+
+    note = notebook.notes.find((note) => note.noteId == id)
+    if (note) break
+  }
+
+
+  return note
+}
+
 const deleteNotebook = function (db, notebookID) {
   return db.filter((ele) => ele.id != notebookID)
 }
@@ -69,7 +81,8 @@ export {
   generateID,
   findNotebook,
   deleteNotebook,
-  getRelativeTime
+  getRelativeTime,
+  findNote
 
 }
 
